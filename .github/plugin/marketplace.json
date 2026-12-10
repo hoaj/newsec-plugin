@@ -1,0 +1,16 @@
+{
+  "name": "newsec",
+  "owner": {
+    "name": "hoaj"
+  },
+  "metadata": {
+    "description": "List Newsec's available rental homes in Denmark."
+  },
+  "plugins": [
+    {
+      "name": "newsec",
+      "source": "./",
+      "description": "List Newsec's available rental homes in Denmark."
+    }
+  ]
+}
