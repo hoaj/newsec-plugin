@@ -7,15 +7,17 @@ const AVAILABLE = "AVAILABLE";
 // The most the API answers per page.
 const PAGE_SIZE = 100;
 
-/** A date the API sends as UTC midnight in Copenhagen ("…T23:00:00.000+00:00") as yyyy-mm-dd there. */
-const copenhagenDay = (d: Date) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+/** Today as yyyy-mm-dd in Copenhagen. */
+const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
 
-/** The move-in date, or null when it is today or past (available now). */
+/**
+ * The move-in date, or null when it is today or past (available now). The site shows the
+ * timestamp's UTC date ("…T23:00:00.000+00:00" and "…T00:00:00.000+00:00" alike), so that is the date.
+ */
 const availableFrom = (iso: string | null) => {
-  const when = iso ? new Date(iso) : null;
-  if (!when || Number.isNaN(when.getTime())) return null;
-  const day = copenhagenDay(when);
-  return day > copenhagenDay(new Date()) ? day : null;
+  const day = iso?.slice(0, 10) ?? "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  return day > today() ? day : null;
 };
 
 /** The description's HTML as plain text: one paragraph or line break per line. */
