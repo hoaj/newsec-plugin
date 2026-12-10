@@ -7,7 +7,7 @@ export default defineSite({
   plugin: "newsec",
   skill: "newsec",
   repo: "hoaj/newsec-plugin",
-  version: "0.1.0",
+  version: "0.1.1",
   generatedWith: "0.35.1",
   origin: "https://bolig.newsec.dk",
   auth: "none" as Auth,
